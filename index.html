@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SIAPSA | Portafolio</title>
+
+<link rel="stylesheet" href="style.css">
+
+<script src="https://cdn.jsdelivr.net/npm/emailjs-com@3/dist/email.min.js"></script>
+
+<script>
+(function(){
+    emailjs.init("TU_PUBLIC_KEY");
+})();
+</script>
+
+</head>
+
+<body>
+
+<nav>
+    SIAPSA - Proyectos de Agua
+</nav>
+
+<section class="hero">
+    <h1>Portafolio de Proyectos</h1>
+    <p>Soluciones reales en sistemas de agua potable</p>
+</section>
+
+<section class="gallery">
+
+    <div class="project">
+        <img src="img/proyecto1.png">
+        <div class="overlay">Instalación de Medidores</div>
+    </div>
+
+    <div class="project">
+        <img src="img/proyecto2.png">
+        <div class="overlay">Red de Distribución</div>
+    </div>
+
+    <div class="project">
+        <img src="img/proyecto3.png">
+        <div class="overlay">Tanque de Almacenamiento</div>
+    </div>
+
+    <div class="project">
+        <img src="img/proyecto4.png">
+        <div class="overlay">Lectura de Consumo</div>
+    </div>
+
+    <div class="project">
+        <img src="img/proyecto5.png">
+        <div class="overlay">Sistema de Facturación</div>
+    </div>
+
+    <div class="project">
+        <img src="img/proyecto6.png">
+        <div class="overlay">Mantenimiento de Red</div>
+    </div>
+
+</section>
+
+<section class="contacto">
+    <h2>Contáctanos</h2>
+
+    <div class="contact-buttons">
+        <a href="#" class="btn whatsapp">WhatsApp</a>
+        <a href="#" class="btn llamada">Llamar</a>
+        <a href="#" class="btn correo">Email</a>
+    </div>
+
+   <form id="formulario">
+    <input type="text" name="name" placeholder="Nombre" required>
+    <input type="email" name="email" placeholder="Correo" required>
+    <textarea name="message" placeholder="Mensaje" required></textarea>
+    <button type="submit">Enviar</button>
+   </form>
+</section>
+
+<section class="mapa">
+    <iframe src="https://www.google.com/maps?q=el viejo,Nicaragua&output=embed"></iframe>
+</section>
+
+<!-- ✅ SCRIPTS AQUÍ (IMPORTANTE) -->
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+
+    // FORMULARIO
+    document.getElementById("formulario").addEventListener("submit", function(e){
+        e.preventDefault();
+
+        emailjs.send("TU_SERVICE_ID","TU_TEMPLATE_ID",{
+            name: this.name.value,
+            email: this.email.value,
+            message: this.message.value
+        }).then(function(){
+            alert("Mensaje enviado correctamente");
+        }, function(){
+            alert("Error al enviar");
+        });
+    });
+
+    // ANIMACIONES
+    const proyectos = document.querySelectorAll('.project');
+
+    function mostrarProyectos() {
+        proyectos.forEach(proyecto => {
+            const top = proyecto.getBoundingClientRect().top;
+
+            if (top < window.innerHeight - 50) {
+                proyecto.style.opacity = "1";
+                proyecto.style.transform = "translateY(0)";
+            }
+        });
+    }
+
+    window.addEventListener('scroll', mostrarProyectos);
+    mostrarProyectos();
+
+});
+</script>
+
+</body>
+</html>
